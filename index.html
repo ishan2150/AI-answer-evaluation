@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Answer Evaluator </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>AI Answer Evaluation System</h1>
+      <div class="switch">
+        <button id="studentBtn" class="active">Student</button>
+        <button id="teacherBtn">Teacher</button>
+      </div>
+    </header>
+
+    <!-- Student Section -->
+    <section id="studentSection">
+      <div class="card">
+        <h2>Student Login</h2>
+        <form id="studentLogin">
+          <input type="text" id="enrollment" placeholder="Enrollment No." required>
+          <input type="text" id="studentName" placeholder="Your Name" required>
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <div id="studentPanel" class="card hidden">
+        <div class="flex">
+          <h2>Assignment Questions</h2>
+          <button id="stuLogout" class="secondary">Logout</button>
+        </div>
+        <div id="questionList"></div>
+        <form id="answerForm">
+          <div id="answerFields"></div>
+          <button type="submit">Submit Answers</button>
+        </form>
+        <p id="submittedMsg" class="hidden success">✅ Answers submitted successfully!</p>
+      </div>
+    </section>
+
+    <!-- Teacher Section -->
+    <section id="teacherSection" class="hidden">
+      <div class="card">
+        <h2>Teacher Login</h2>
+        <form id="teacherLogin">
+          <input type="text" id="teacherUser" placeholder="Username" required>
+          <input type="password" id="teacherPass" placeholder="Password" required>
+          <button type="submit">Login</button>
+        </form>
+      </div>
+
+      <div id="teacherPanel" class="card hidden">
+        <div class="flex">
+          <h2>Teacher Dashboard</h2>
+          <button id="logoutTeacher" class="secondary">Logout</button>
+        </div>
+
+        <h3>Upload Questions</h3>
+        <textarea id="questionInput" rows="5" placeholder="Enter questions (one per line)"></textarea>
+        <button id="uploadQuestions">Save Questions</button>
+
+        <h3>Student Submissions</h3>
+        <div id="submissions"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Made for quick assignment checking | </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
