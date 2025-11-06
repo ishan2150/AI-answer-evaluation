@@ -1,128 +1,233 @@
+/* ------------------------------
+   AI Answer Evaluation System
+   Clean, bright, and highly readable UI
+   ------------------------------ */
+
+:root {
+  --bg: #eef1f7;
+  --card: #ffffff;
+  --text: #1e1e2f;
+  --muted: #5c5c70;
+  --accent: #5a4fcf;      /* Deep violet-blue */
+  --accent-light: #7468f0;
+  --accent-green: #27ae60;
+  --border: rgba(0, 0, 0, 0.08);
+  --radius: 14px;
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --transition: 0.25s ease;
+  --font: "Poppins", "Segoe UI", sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #f0f4f8;
-  color: #222;
+  font-family: var(--font);
+  background: var(--bg);
   margin: 0;
-  padding: 0;
+  padding: 20px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .wrapper {
-  width: 95%;
   max-width: 900px;
-  margin: 40px auto;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-  padding: 24px;
+  width: 100%;
 }
 
+/* ---------- Header ---------- */
 header {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 16px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  border: 1px solid var(--border);
 }
 
 header h1 {
-  font-size: 1.4rem;
-  color: #1f2937;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Mode Switch ---------- */
+.switch {
+  display: flex;
+  gap: 10px;
+  background: #f0f0fa;
+  border-radius: 50px;
+  padding: 5px;
 }
 
 .switch button {
   border: none;
-  background: #e0e7ff;
-  color: #1e3a8a;
+  background: transparent;
   padding: 8px 16px;
-  border-radius: 8px;
-  margin-left: 6px;
+  border-radius: 50px;
   font-weight: 600;
+  color: var(--muted);
   cursor: pointer;
-  transition: 0.3s;
+  transition: all var(--transition);
 }
 
 .switch button.active {
-  background: #2563eb;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
   color: #fff;
+  box-shadow: 0 4px 10px rgba(90, 79, 207, 0.3);
 }
 
+/* ---------- Card Layout ---------- */
 .card {
-  background: #fff;
-  padding: 18px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  margin-bottom: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  transition: transform var(--transition);
 }
 
-input, textarea, button {
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Form Inputs ---------- */
+input[type="text"],
+input[type="password"],
+textarea {
   width: 100%;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  margin-top: 8px;
-  font-size: 1rem;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fafbff;
+  font-size: 15px;
+  transition: border var(--transition), box-shadow var(--transition);
 }
 
+input:focus,
+textarea:focus {
+  border: 1px solid var(--accent-light);
+  box-shadow: 0 0 0 3px rgba(90, 79, 207, 0.2);
+  outline: none;
+}
+
+/* ---------- Buttons ---------- */
 button {
-  background: #2563eb;
-  color: white;
-  border: none;
   cursor: pointer;
-  font-weight: 600;
-}
-
-button:hover {
-  background: #1d4ed8;
-}
-
-.secondary {
-  background: #e0e7ff;
-  color: #1e3a8a;
   border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all var(--transition);
+  font-size: 15px;
+}
+
+button[type="submit"],
+#uploadQuestions {
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  color: #fff;
+  padding: 10px 18px;
+  box-shadow: 0 6px 14px rgba(90, 79, 207, 0.25);
+}
+
+button[type="submit"]:hover,
+#uploadQuestions:hover {
+  transform: translateY(-2px);
+}
+
+button.secondary {
+  background: #f5f5f9;
+  color: var(--text);
+  border: 1px solid var(--border);
   padding: 8px 14px;
 }
 
-.hidden {
-  display: none;
+button.secondary:hover {
+  background: #ececf6;
 }
 
-.success {
-  background: #dcfce7;
-  color: #166534;
-  padding: 8px;
-  border-radius: 8px;
-  margin-top: 10px;
-}
-
+/* ---------- Flex utility ---------- */
 .flex {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
 }
 
-.submission {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 12px;
+/* ---------- Success Message ---------- */
+.success {
+  background: rgba(39, 174, 96, 0.1);
+  color: var(--accent-green);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 10px;
-  background: #f9fafb;
 }
 
-.evaluate {
-  background: #10b981;
+/* ---------- Question List ---------- */
+#questionList {
+  background: #f9f9fe;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
 }
 
-.evaluate:hover {
-  background: #059669;
+.question-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 15px;
 }
 
-.mark-field {
-  width: 80px;
-  margin-right: 10px;
+/* ---------- Teacher Submissions ---------- */
+.submission-card {
+  background: #fafbff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
 }
 
+/* ---------- Footer ---------- */
 footer {
   text-align: center;
-  margin: 20px 0;
-  color: #6b7280;
+  color: var(--muted);
+  margin-top: 20px;
+  font-size: 14px;
 }
 
+/* ---------- Hidden ---------- */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .switch {
+    justify-content: center;
+  }
+
+  button[type="submit"],
+  #uploadQuestions {
+    width: 100%;
+  }
+}
